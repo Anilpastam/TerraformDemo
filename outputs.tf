@@ -1,16 +1,21 @@
+output "resource_group" {
+  description = "Azure resource group name"
+  value       = azurerm_resource_group.rg.name
+}
+
 output "cluster_name" {
-  description = "Minikube cluster name"
-  value       = minikube_cluster.demo.cluster_name
+  description = "AKS cluster name"
+  value       = azurerm_kubernetes_cluster.aks.name
 }
 
-output "kubeconfig_path" {
-  description = "Path to the generated kubeconfig"
-  value       = "~/.kube/config (context: ${var.cluster_name})"
+output "kubeconfig_command" {
+  description = "Command to configure kubectl for this cluster"
+  value       = "az aks get-credentials --resource-group ${azurerm_resource_group.rg.name} --name ${azurerm_kubernetes_cluster.aks.name}"
 }
 
-output "sample_app_url" {
-  description = "Run: minikube service frontend -n bookinfo --url"
-  value       = "Run: minikube service frontend -n bookinfo --url"
+output "bookinfo_url_command" {
+  description = "Command to get the Bookinfo ingress IP after deploy"
+  value       = "kubectl get svc -n istio-system istio-ingress -o jsonpath='{.status.loadBalancer.ingress[0].ip}'"
 }
 
 output "dynatrace_endpoint" {
